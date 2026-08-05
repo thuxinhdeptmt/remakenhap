@@ -1,28 +1,56 @@
-* {
+/* =========================================================
+   GACHAPON — STYLE.CSS TỐI ƯU
+   Giữ nguyên giao diện và hành vi của phiên bản hiện tại.
+   ========================================================= */
+
+/* ---------- 1. Thiết lập chung ---------- */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 :root {
-  --page-background: #f6fbf8;
-  --card-background: #ffffff;
+  --page-bg: #f6fbf8;
+  --card-bg: #ffffff;
+
   --text-main: #172033;
   --text-secondary: #667085;
   --text-light: #98a2b3;
+
   --border: #d8e7df;
   --border-light: #e7f0eb;
+
   --primary: #78c4a7;
   --primary-hover: #62b596;
   --primary-strong: #2f8f6f;
   --accent-yellow: #f2b84b;
+
   --table-header: #eaf6f0;
   --table-hover: #f8fcfa;
-  --badge-background: #ffffff;
+
+  --badge-bg: #ffffff;
   --badge-border: #dde5e1;
   --badge-text: #46534d;
-  --badge-active-background: #e8f5ee;
+  --badge-active-bg: #e8f5ee;
   --badge-active-border: #8fcdb5;
   --badge-active-text: #236f55;
-  --shadow: 0 12px 34px rgba(31, 41, 55, 0.07);
+
+  --page-padding-x: 22px;
+  --page-padding-y: 18px;
+  --layout-gap: 14px;
+  --sidebar-width: 220px;
+
+  --card-radius: 14px;
+  --table-radius: 16px;
+  --control-radius: 8px;
+  --control-height: 27px;
+
+  --shadow-main: 0 12px 34px rgba(31, 41, 55, 0.07);
+  --shadow-soft:
+    0 7px 20px rgba(31, 41, 55, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 html,
@@ -37,42 +65,9 @@ body {
   position: relative;
   isolation: isolate;
   margin: 0;
-  background: var(--page-background);
+  background: var(--page-bg);
   color: var(--text-main);
   font-family: "Exo 2", Arial, Helvetica, sans-serif;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMjgwIiB2aWV3Qm94PSIwIDAgMzYwIDI4MCI+CiAgPGcgb3BhY2l0eT0iLjE4Ij4KICAgIDxnIGZpbGw9IiM3YmM4YWEiPgogICAgICA8cmVjdCB4PSIzNCIgeT0iNDgiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiLz4KICAgICAgPHJlY3QgeD0iMzAiIHk9IjUyIiB3aWR0aD0iMTIiIGhlaWdodD0iNCIvPgogICAgICA8cmVjdCB4PSIzNCIgeT0iNTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjEwIi8+CiAgICAgIDxyZWN0IHg9IjI4IiB5PSI1OCIgd2lkdGg9IjYiIGhlaWdodD0iNCIvPgogICAgICA8cmVjdCB4PSIzOCIgeT0iNTgiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiLz4KICAgICAgPHJlY3QgeD0iMzQiIHk9IjY2IiB3aWR0aD0iNCIgaGVpZ2h0PSI2Ii8+CiAgICA8L2c+CgogICAgPGcgZmlsbD0iI2YyYjg0YiI+CiAgICAgIDxyZWN0IHg9IjI3MiIgeT0iMzgiIHdpZHRoPSIzIiBoZWlnaHQ9IjkiLz4KICAgICAgPHJlY3QgeD0iMjY5IiB5PSI0MSIgd2lkdGg9IjkiIGhlaWdodD0iMyIvPgogICAgICA8cmVjdCB4PSIyNzEiIHk9IjQwIiB3aWR0aD0iNSIgaGVpZ2h0PSI1Ii8+CiAgICA8L2c+CgogICAgPGcgZmlsbD0iI2VhYTdiYiI+CiAgICAgIDxyZWN0IHg9IjI5OCIgeT0iMTg4IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+CiAgICAgIDxyZWN0IHg9IjMwNiIgeT0iMTk4IiB3aWR0aD0iNCIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjI4NiIgeT0iMjEyIiB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+CiAgICA8L2c+CgogICAgPGcgZmlsbD0iIzlmYzllZiI+CiAgICAgIDxyZWN0IHg9IjEwNCIgeT0iMjA0IiB3aWR0aD0iNCIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjExMiIgeT0iMjE2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+CiAgICAgIDxyZWN0IHg9IjkyIiB5PSIyMjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiLz4KICAgIDwvZz4KCiAgICA8ZyBmaWxsPSIjZjJiODRiIj4KICAgICAgPHJlY3QgeD0iMTg0IiB5PSIxMjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjciLz4KICAgICAgPHJlY3QgeD0iMTgyIiB5PSIxMjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjMiLz4KICAgIDwvZz4KCiAgICA8ZyBmaWxsPSIjNzhjNGE3Ij4KICAgICAgPHJlY3QgeD0iMzMwIiB5PSI5MCIgd2lkdGg9IjMiIGhlaWdodD0iMyIvPgogICAgICA8cmVjdCB4PSIxOCIgeT0iMjM2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+CiAgICAgIDxyZWN0IHg9IjIyNiIgeT0iMjQ0IiB3aWR0aD0iNCIgaGVpZ2h0PSI0Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=");
-  background-repeat: repeat;
-  background-size: 360px 280px;
-  background-position: 0 0;
-}
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE2MDAgOTAwIj4KICA8ZyBvcGFjaXR5PSIuMDg1Ij4KICAgIDxnIGZpbGw9IiM3OGM0YTciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0IDExMCkgc2NhbGUoMi4yKSI+CiAgICAgIDxyZWN0IHg9IjEwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI4Ii8+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjQiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjIiIHk9IjgiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iNCIvPgogICAgICA8cmVjdCB4PSIxMCIgeT0iMTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjEwIi8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjZjJiODRiIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTEwIDcyKSBzY2FsZSgyKSI+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjE2Ii8+CiAgICAgIDxyZWN0IHg9IjAiIHk9IjYiIHdpZHRoPSIxNiIgaGVpZ2h0PSI0Ii8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjZWFhN2JiIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDgwIDc4MCkgc2NhbGUoMS44KSI+CiAgICAgIDxyZWN0IHg9IjEwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI4Ii8+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjQiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjIiIHk9IjgiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iNCIvPgogICAgICA8cmVjdCB4PSIxMCIgeT0iMTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjEwIi8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjOWZjOWVmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OCA4MTApIHNjYWxlKDEuOCkiPgogICAgICA8cmVjdCB4PSI2IiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxNiIvPgogICAgICA8cmVjdCB4PSIwIiB5PSI2IiB3aWR0aD0iMTYiIGhlaWdodD0iNCIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-}
-button,
-input,
-select,
-table,
-th,
-td,
-label {
-  font-family: inherit;
 }
 
 button,
@@ -85,13 +80,42 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ---------- 2. Nền trang ---------- */
+
+body::before,
+body::after {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+body::before {
+  z-index: -2;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iMjgwIiB2aWV3Qm94PSIwIDAgMzYwIDI4MCI+CiAgPGcgb3BhY2l0eT0iLjE4Ij4KICAgIDxnIGZpbGw9IiM3YmM4YWEiPgogICAgICA8cmVjdCB4PSIzNCIgeT0iNDgiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiLz4KICAgICAgPHJlY3QgeD0iMzAiIHk9IjUyIiB3aWR0aD0iMTIiIGhlaWdodD0iNCIvPgogICAgICA8cmVjdCB4PSIzNCIgeT0iNTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjEwIi8+CiAgICAgIDxyZWN0IHg9IjI4IiB5PSI1OCIgd2lkdGg9IjYiIGhlaWdodD0iNCIvPgogICAgICA8cmVjdCB4PSIzOCIgeT0iNTgiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiLz4KICAgICAgPHJlY3QgeD0iMzQiIHk9IjY2IiB3aWR0aD0iNCIgaGVpZ2h0PSI2Ii8+CiAgICA8L2c+CgogICAgPGcgZmlsbD0iI2YyYjg0YiI+CiAgICAgIDxyZWN0IHg9IjI3MiIgeT0iMzgiIHdpZHRoPSIzIiBoZWlnaHQ9IjkiLz4KICAgICAgPHJlY3QgeD0iMjY5IiB5PSI0MSIgd2lkdGg9IjkiIGhlaWdodD0iMyIvPgogICAgICA8cmVjdCB4PSIyNzEiIHk9IjQwIiB3aWR0aD0iNSIgaGVpZ2h0PSI1Ii8+CiAgICA8L2c+CgogICAgPGcgZmlsbD0iI2VhYTdiYiI+CiAgICAgIDxyZWN0IHg9IjI5OCIgeT0iMTg4IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+CiAgICAgIDxyZWN0IHg9IjMwNiIgeT0iMTk4IiB3aWR0aD0iNCIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjI4NiIgeT0iMjEyIiB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+CiAgICA8L2c+CgogICAgPGcgZmlsbD0iIzlmYzllZiI+CiAgICAgIDxyZWN0IHg9IjEwNCIgeT0iMjA0IiB3aWR0aD0iNCIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjExMiIgeT0iMjE2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+CiAgICAgIDxyZWN0IHg9IjkyIiB5PSIyMjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiLz4KICAgIDwvZz4KCiAgICA8ZyBmaWxsPSIjZjJiODRiIj4KICAgICAgPHJlY3QgeD0iMTg0IiB5PSIxMjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjciLz4KICAgICAgPHJlY3QgeD0iMTgyIiB5PSIxMjgiIHdpZHRoPSI3IiBoZWlnaHQ9IjMiLz4KICAgIDwvZz4KCiAgICA8ZyBmaWxsPSIjNzhjNGE3Ij4KICAgICAgPHJlY3QgeD0iMzMwIiB5PSI5MCIgd2lkdGg9IjMiIGhlaWdodD0iMyIvPgogICAgICA8cmVjdCB4PSIxOCIgeT0iMjM2IiB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+CiAgICAgIDxyZWN0IHg9IjIyNiIgeT0iMjQ0IiB3aWR0aD0iNCIgaGVpZ2h0PSI0Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=");
+  background-repeat: repeat;
+  background-position: 0 0;
+  background-size: 360px 280px;
+}
+
+body::after {
+  z-index: -1;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE2MDAgOTAwIj4KICA8ZyBvcGFjaXR5PSIuMDg1Ij4KICAgIDxnIGZpbGw9IiM3OGM0YTciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0IDExMCkgc2NhbGUoMi4yKSI+CiAgICAgIDxyZWN0IHg9IjEwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI4Ii8+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjQiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjIiIHk9IjgiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iNCIvPgogICAgICA8cmVjdCB4PSIxMCIgeT0iMTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjEwIi8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjZjJiODRiIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTEwIDcyKSBzY2FsZSgyKSI+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjE2Ii8+CiAgICAgIDxyZWN0IHg9IjAiIHk9IjYiIHdpZHRoPSIxNiIgaGVpZ2h0PSI0Ii8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjZWFhN2JiIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDgwIDc4MCkgc2NhbGUoMS44KSI+CiAgICAgIDxyZWN0IHg9IjEwIiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSI4Ii8+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjQiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjIiIHk9IjgiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0Ii8+CiAgICAgIDxyZWN0IHg9IjYiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iNCIvPgogICAgICA8cmVjdCB4PSIxMCIgeT0iMTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjEwIi8+CiAgICA8L2c+CiAgICA8ZyBmaWxsPSIjOWZjOWVmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OCA4MTApIHNjYWxlKDEuOCkiPgogICAgICA8cmVjdCB4PSI2IiB5PSIwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxNiIvPgogICAgICA8cmVjdCB4PSIwIiB5PSI2IiB3aWR0aD0iMTYiIGhlaWdodD0iNCIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* ---------- 3. Khung trang và tiêu đề ---------- */
+
 .page {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   min-height: 0;
-  padding: 18px 22px;
+  padding: var(--page-padding-y) var(--page-padding-x);
   overflow: hidden;
 }
 
@@ -130,13 +154,15 @@ button {
   transform: translateY(-8px);
 }
 
+/* ---------- 4. Bố cục chính ---------- */
+
 .layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   align-items: stretch;
   flex: 1 1 auto;
   min-height: 0;
-  gap: 14px;
+  gap: var(--layout-gap);
   overflow: hidden;
 }
 
@@ -145,6 +171,8 @@ button {
   height: 100%;
   min-height: 0;
 }
+
+/* ---------- 5. Sidebar ---------- */
 
 .sidebar {
   display: flex;
@@ -165,14 +193,15 @@ button {
 .sidebar-quick-card {
   position: relative;
   flex: 0 0 auto;
-  overflow: hidden;
   margin: 0;
-  padding: 10px;
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow:
-    0 7px 20px rgba(31, 41, 55, 0.045),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.filter-card {
+  padding: 10px;
 }
 
 .filter-card::after {
@@ -209,6 +238,8 @@ button {
   background: #bce5d4;
 }
 
+/* ---------- 6. Trường nhập và bộ lọc ---------- */
+
 .field {
   flex: 0 0 auto;
   margin-bottom: 7px;
@@ -239,7 +270,6 @@ button {
   left: 9px;
   z-index: 1;
   transform: translateY(-50%);
-  color: #6d8e7f;
   pointer-events: none;
 }
 
@@ -253,6 +283,7 @@ button {
   place-items: center;
   width: 12px;
   height: 12px;
+  color: #6d8e7f;
   transition: opacity 0.14s ease, transform 0.14s ease;
 }
 
@@ -270,15 +301,18 @@ button {
 .field input,
 .field select {
   width: 100%;
-  height: 27px;
-  min-height: 27px;
+  height: var(--control-height);
+  min-height: var(--control-height);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--control-radius);
+  outline: none;
   background: #ffffff;
   color: var(--text-main);
   font-size: 10px;
-  outline: none;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, padding-left 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    padding-left 0.16s ease;
 }
 
 .field input {
@@ -318,15 +352,14 @@ button {
   padding-left: 8px;
 }
 
+/* ---------- 7. Reset và tìm nhanh ---------- */
+
 .sidebar-reset-block {
   flex: 0 0 auto;
-  margin: 0;
-  padding: 0;
 }
 
 .actions {
   display: grid;
-  grid-template-columns: 1fr;
 }
 
 .action-button {
@@ -343,7 +376,10 @@ button {
   font-size: 10px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+  transition:
+    background-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.12s ease;
 }
 
 .button-reset {
@@ -376,7 +412,7 @@ button {
 
 .sidebar-quick-card {
   padding: 8px 10px;
-  border-top: 1px solid var(--border);
+  border-top-color: var(--border);
   background: rgba(251, 254, 252, 0.95);
 }
 
@@ -411,7 +447,10 @@ button {
   line-height: 1;
   text-align: center;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .quick-chip:hover {
@@ -424,6 +463,8 @@ button {
   background: var(--primary);
   color: #ffffff;
 }
+
+/* ---------- 8. Khu vực kết quả ---------- */
 
 .content {
   display: flex;
@@ -460,21 +501,24 @@ button {
   white-space: nowrap;
 }
 
+/* ---------- 9. Bảng kết quả ---------- */
+
 .table-card {
   flex: 1 1 auto;
   width: 100%;
   min-height: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--card-background);
-  box-shadow: var(--shadow), inset 0 3px 0 rgba(255, 255, 255, 0.8);
+  border-radius: var(--table-radius);
+  background: var(--card-bg);
+  box-shadow:
+    var(--shadow-main),
+    inset 0 3px 0 rgba(255, 255, 255, 0.8);
 }
 
 .table-scroll {
   width: 100%;
   height: 100%;
-  max-height: none;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -498,13 +542,17 @@ button {
   min-height: 52px;
   border: 3px solid transparent;
   border-radius: 999px;
-  background: linear-gradient(180deg, #9fd1bd 0%, #72b99d 100%) padding-box;
-  box-shadow: inset 0 0 0 1px rgba(47, 143, 111, 0.16), 0 1px 3px rgba(47, 143, 111, 0.12);
+  background:
+    linear-gradient(180deg, #9fd1bd 0%, #72b99d 100%) padding-box;
+  box-shadow:
+    inset 0 0 0 1px rgba(47, 143, 111, 0.16),
+    0 1px 3px rgba(47, 143, 111, 0.12);
 }
 
 .table-scroll::-webkit-scrollbar-thumb:hover {
   border-width: 2px;
-  background: linear-gradient(180deg, #86c9ae 0%, #55a989 100%) padding-box;
+  background:
+    linear-gradient(180deg, #86c9ae 0%, #55a989 100%) padding-box;
 }
 
 .table-scroll::-webkit-scrollbar-button {
@@ -545,7 +593,6 @@ thead th {
   position: sticky;
   top: 0;
   z-index: 2;
-  height: auto;
   padding: 0;
   background: var(--table-header);
   color: #29453a;
@@ -572,6 +619,8 @@ tbody tr:hover {
   background: var(--table-hover);
 }
 
+/* ---------- 10. Độ rộng cột ---------- */
+
 .column-number {
   width: 4%;
   text-align: center;
@@ -585,7 +634,9 @@ tbody tr:hover {
   text-align: left;
 }
 
-.column-stats {
+.column-stats,
+.column-category,
+.column-job {
   width: 7%;
   text-align: center;
 }
@@ -600,16 +651,12 @@ tbody tr:hover {
   text-align: center;
 }
 
-.column-category,
-.column-job {
-  width: 7%;
-  text-align: center;
-}
-
 .column-machine {
   width: 30%;
   text-align: left;
 }
+
+/* ---------- 11. Badge máy xổ số ---------- */
 
 .machine-badge {
   position: relative;
@@ -622,7 +669,7 @@ tbody tr:hover {
   overflow: hidden;
   border: 1px solid var(--badge-border);
   border-radius: 9px;
-  background: var(--badge-background);
+  background: var(--badge-bg);
   color: var(--badge-text);
   font-size: 10px;
   line-height: 1.25;
@@ -630,14 +677,25 @@ tbody tr:hover {
   overflow-wrap: anywhere;
   cursor: pointer;
   user-select: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .machine-badge::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.92) 48%, transparent 72%);
+  background:
+    linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.92) 48%,
+      transparent 72%
+    );
   transform: translateX(-135%);
   transition: transform 0.38s ease;
   content: "";
@@ -647,7 +705,9 @@ tbody tr:hover {
   transform: translateY(-2px) scale(1.025);
   border-color: #a6cdb9;
   color: #334b40;
-  box-shadow: 0 5px 12px rgba(47, 143, 111, 0.13), 0 1px 2px rgba(0, 0, 0, 0.045);
+  box-shadow:
+    0 5px 12px rgba(47, 143, 111, 0.13),
+    0 1px 2px rgba(0, 0, 0, 0.045);
 }
 
 .machine-badge:hover::before {
@@ -656,7 +716,7 @@ tbody tr:hover {
 
 .machine-badge.active {
   border-color: var(--badge-active-border);
-  background: var(--badge-active-background);
+  background: var(--badge-active-bg);
   color: var(--badge-active-text);
   font-weight: 700;
   box-shadow: 0 3px 8px rgba(47, 143, 111, 0.12);
@@ -669,17 +729,24 @@ tbody tr:hover {
   margin-right: 5px;
   border-radius: 50%;
   background: var(--machine-color, #7b8a83);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
 }
 
 .machine-badge:hover .machine-dot {
   transform: scale(1.28);
   filter: saturate(1.18);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 0 0 4px var(--machine-color, #7b8a83);
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.95),
+    0 0 0 4px var(--machine-color, #7b8a83);
 }
 
 .machine-badge.active .machine-dot {
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 0 3px var(--machine-color, #7b8a83);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 3px var(--machine-color, #7b8a83);
 }
 
 .message {
@@ -688,6 +755,8 @@ tbody tr:hover {
   text-align: center;
   font-size: 14px;
 }
+
+/* ---------- 12. Bảng tự co khi ít kết quả ---------- */
 
 .content.table-compact {
   align-self: start;
@@ -700,17 +769,19 @@ tbody tr:hover {
 .content.table-compact .table-scroll {
   height: auto;
   max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
   overflow-y: hidden;
 }
 
-@media (max-width: 1200px) {
-  .page {
-    padding: 12px;
-  }
+/* ---------- 13. Responsive ---------- */
 
-  .layout {
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 10px;
+@media (max-width: 1200px) {
+  :root {
+    --page-padding-x: 12px;
+    --page-padding-y: 12px;
+    --layout-gap: 10px;
+    --sidebar-width: 200px;
+    --control-height: 26px;
   }
 
   .sidebar-body {
@@ -728,12 +799,6 @@ tbody tr:hover {
 
   .field {
     margin-bottom: 5px;
-  }
-
-  .field input,
-  .field select {
-    height: 26px;
-    min-height: 26px;
   }
 
   .action-button {
@@ -776,6 +841,7 @@ tbody tr:hover {
   .page {
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow: visible;
   }
 
@@ -814,7 +880,6 @@ tbody tr:hover {
 
   .table-scroll {
     height: auto;
-    max-height: none;
     overflow-x: auto;
     overflow-y: visible;
   }
@@ -835,8 +900,9 @@ tbody tr:hover {
 }
 
 @media (max-width: 620px) {
-  .page {
-    padding: 8px;
+  :root {
+    --page-padding-x: 8px;
+    --page-padding-y: 8px;
   }
 
   .brand-title {
@@ -877,6 +943,8 @@ tbody tr:hover {
     height: 10px;
   }
 }
+
+/* ---------- 14. Giảm chuyển động ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *,
